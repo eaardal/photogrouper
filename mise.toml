@@ -1,0 +1,28 @@
+[tools]
+go = "1.25"
+# Installed on `mise install`; the lint task is the only thing that needs it.
+golangci-lint = "latest"
+
+[tasks.build]
+description = "Build the CLI into bin/photogrouper"
+run = "go build -o bin/photogrouper ./cmd/photogrouper"
+
+[tasks.test]
+description = "Run the test suite with the race detector"
+run = "go test -race ./..."
+
+[tasks.fmt]
+description = "Format all Go source"
+run = "gofmt -w ."
+
+[tasks.vet]
+description = "Run go vet"
+run = "go vet ./..."
+
+[tasks.lint]
+description = "Run golangci-lint"
+run = "golangci-lint run"
+
+[tasks.check]
+description = "Everything CI runs: format, vet, lint, test"
+depends = ["fmt", "vet", "lint", "test"]

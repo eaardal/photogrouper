@@ -1,0 +1,40 @@
+version: "2"
+
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - errorlint
+    - funlen
+    - gocritic
+    - gosec
+    - misspell
+    - nilerr
+    - revive
+    - unconvert
+    - unparam
+    - wastedassign
+
+  settings:
+    funlen:
+      lines: 40
+      statements: 30
+    gocritic:
+      enabled-tags:
+        - diagnostic
+        - style
+        - performance
+
+  exclusions:
+    rules:
+      # Test fixtures build files and directories on purpose, and their setup
+      # helpers are naturally longer than production functions.
+      - path: _test\.go
+        linters:
+          - funlen
+          - gosec
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
